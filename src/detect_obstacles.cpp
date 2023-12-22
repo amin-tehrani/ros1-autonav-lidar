@@ -25,7 +25,7 @@ int main(int argc, char **argv){
 
     ROS_INFO("Target PoseB is set: (%f, %f)", pointB.x, pointB.y);
 
-    actionlib::SimpleActionClient<ir2324_group_26::DetectAction> client("controller", true);
+    actionlib::SimpleActionClient<ir2324_group_26::DetectAction> client(nh,"controller", true);
 
     ROS_INFO("Waiting the controller...");
     client.waitForServer();
