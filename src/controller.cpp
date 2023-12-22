@@ -7,6 +7,8 @@
 #include <tf2_geometry_msgs/tf2_geometry_msgs.h>
 
 
+#define SERVER_NAME "controller"
+
 typedef actionlib::SimpleActionServer<ir2324_group_26::DetectAction> Server;
 
 // void moveTiago()
@@ -18,13 +20,6 @@ class Controller {
     ros::NodeHandle nh;
     Server server;
 
-    
-  public:
-    Controller(): server(nh, "controller", boost::bind(&Controller::execute, this, _1), false) {
-      server.start();
-    }
-    
-    
     void reachPointB(const geometry_msgs::Point &pointB) {
       actionlib::SimpleActionClient<move_base_msgs::MoveBaseAction> moveClient("move_base", true);
 
@@ -43,29 +38,53 @@ class Controller {
 
       actionlib::SimpleClientGoalState state = moveClient.getState();
 
-      if (state != actionlib::SimpleClientGoalState::SUCCEEDED) {
+      if (state != actionlib::SimpleClientGoalState::SUCCEEDED)
         throw std::runtime_error(state.toString().c_str());
-      }
+      
     }
 
     void detectObstacles(std::vector<geometry_msgs::Point> &obstacles) {
       // Detecting obstacles...
     }
 
+    
+  public:
+    Controller(): server(nh,SERVER_NAME, boost::bind(&Controller::execute, this, _1), false) {};
+    
+    void start() {
+      ROS_INFO("Starting controller action server...");
+      server.start();
+      ROS_INFO("Controller action server started. Waiting for requests...\n");
+    }
+    
+  
     void execute(const ir2324_group_26::DetectGoalConstPtr &goal) {
+      ROS_INFO("New request received, goal point: (%f, %f)", goal->pointB.x,goal->pointB.y);
+
       ir2324_group_26::DetectFeedback feedback;
       ir2324_group_26::DetectResult result;
       
       try {
+        ROS_INFO("Start Reaching PointB...");
         reachPointB(goal->pointB);
-        detectObstacles(result.obstacles);
-        server.setSucceeded(result);
+        ROS_INFO("PointB reached.");
       } catch (const std::exception& e) {
         ROS_ERROR("Reaching PointB error: %s", e.what());
         server.setAborted(result, e.what());
         return;
       }
       
+      try {
+        ROS_INFO("Start Detecting Obstacles...");
+        detectObstacles(result.obstacles);
+        ROS_INFO("Obstacles detected, number of obstacles: %ld", result.obstacles.size());
+      } catch (const std::exception& e) {
+        ROS_ERROR("Detecting obstacles error: %s", e.what());
+        server.setAborted(result, e.what());
+        return;
+      }
+ 
+      server.setSucceeded(result);
     }
 
 };
@@ -73,9 +92,10 @@ class Controller {
 
 
 int main(int argc, char **argv) {
-  ros::init(argc, argv, "controller");
+  ros::init(argc, argv, SERVER_NAME);
   
   Controller controller;
+  controller.start();
   ros::spin();
   return 0;
 }
