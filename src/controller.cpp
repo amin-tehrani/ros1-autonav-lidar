@@ -5,18 +5,36 @@
 
 typedef actionlib::SimpleActionServer<ir2324_group_26::DetectAction> Server;
 
-void execute(const ir2324_group_26::DetectGoalConstPtr &goal, Server *server) {
-  ir2324_group_26::DetectFeedback feedback;
-  ir2324_group_26::DetectResult result;  //Empty result
+// void moveTiago()
 
-  server->setSucceeded(result);
-}
+// detect()
+
+class Controller {
+  private:
+    ros::NodeHandle nh;
+    Server server;
+
+    
+  public:
+    Controller(): server(nh, "controller", boost::bind(&Controller::execute, this, _1), false) {}
+    
+    // ~Controller(void){}
+
+    void execute(const ir2324_group_26::DetectGoalConstPtr &goal) {
+      ir2324_group_26::DetectFeedback feedback;
+      ir2324_group_26::DetectResult result;  //Empty result
+
+      server.setSucceeded(result);
+    }
+
+};
+
+
 
 int main(int argc, char **argv) {
   ros::init(argc, argv, "controller");
-  ros::NodeHandle nh;
-  Server server(nh, "controller", boost::bind(&execute, _1, &server), false);
-  server.start();
+  
+  Controller controller;
   ros::spin();
   return 0;
 }
