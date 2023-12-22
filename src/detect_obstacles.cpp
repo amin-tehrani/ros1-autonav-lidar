@@ -1,5 +1,5 @@
 #include "ros/ros.h"
-#include "geometry_msgs/Point32.h"
+#include "geometry_msgs/Point.h"
 #include <actionlib/client/simple_action_client.h>
 #include <ir2324_group_26/DetectAction.h>
 
@@ -17,7 +17,7 @@ int main(int argc, char **argv){
         return 1;
     }
 
-    geometry_msgs::Point32 pointB;
+    geometry_msgs::Point pointB;
 
     pointB.x = atof(argv[1]);
     pointB.y = atof(argv[2]);
@@ -27,24 +27,29 @@ int main(int argc, char **argv){
 
     actionlib::SimpleActionClient<ir2324_group_26::DetectAction> client("controller", true);
 
-    ROS_INFO("Waiting the controller server...");
-    
+    ROS_INFO("Waiting the controller...");
     client.waitForServer();
     
-    ROS_INFO("Controller started");
+    ROS_INFO("Conntected to the controller.");
 
     ir2324_group_26::DetectGoal goal;
     goal.pointB = pointB;
 
     client.sendGoal(goal);
+    ROS_INFO("Goal sent. Waiting for the result %f seconds...", CLIENT_RESULT_TIMEOUT_SEC);
 
-    client.waitForResult(ros::Duration(CLIENT_RESULT_TIMEOUT_SEC));
+    bool timedout = !client.waitForResult(ros::Duration(CLIENT_RESULT_TIMEOUT_SEC));
+    
+    if (timedout) {
+        ROS_ERROR("Detect action timedout");
+        return 2;
+    }
 
     if (client.getState() == actionlib::SimpleClientGoalState::SUCCEEDED){
         ROS_INFO("PoseB at (%f, %f) achieved.", pointB.x, pointB.y);
+        return 0;
     } else {
-        ROS_INFO("DetectAction fialed");
+        ROS_ERROR("Detect action fialed");
+        return 3;
     }
-
-    return 0;
 }
