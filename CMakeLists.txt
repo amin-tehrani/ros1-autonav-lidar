@@ -219,7 +219,6 @@ add_executable(obstacles_scanner src/obstacles_scanner.cpp)
 
 target_link_libraries(detect_obstacles ${catkin_LIBRARIES})
 target_link_libraries(controller ${catkin_LIBRARIES})
-
-
-
 target_link_libraries(obstacles_scanner ${catkin_LIBRARIES})
+
+

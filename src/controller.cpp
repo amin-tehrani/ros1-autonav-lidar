@@ -10,7 +10,7 @@
 #define SERVER_NAME "controller"
 #define MOVE_BASE_TIMEOUT 1000 // seconds
 
-typedef actionlib::SimpleActionServer<ir2324_group_26::DetectAction> Server;
+typedef actionlib::SimpleActionServer<ir2324_group_26::DetectAction> ActionServer;
 
 // void moveTiago()
 
@@ -19,7 +19,7 @@ typedef actionlib::SimpleActionServer<ir2324_group_26::DetectAction> Server;
 class Controller {
   private:
     ros::NodeHandle nh;
-    Server server;
+    ActionServer server;
 
     void reachPointB(const geometry_msgs::Point &pointB) {
       actionlib::SimpleActionClient<move_base_msgs::MoveBaseAction> moveClient("move_base", true);
@@ -59,6 +59,7 @@ class Controller {
       ir2324_group_26::DetectFeedback fb;
       fb.current_state = state;
       server.publishFeedback(fb);
+      ROS_INFO("PubFeedback: %s", fb.current_state.c_str());
     }
 
   public:
