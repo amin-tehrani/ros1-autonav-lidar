@@ -16,6 +16,7 @@ find_package(catkin REQUIRED COMPONENTS
   tf2_msgs
   nav_msgs
   sensor_msgs
+  dwa_local_planner
 )
 
 ## System dependencies are found with CMake's conventions
@@ -219,7 +220,4 @@ add_executable(obstacles_scanner src/obstacles_scanner.cpp)
 
 target_link_libraries(detect_obstacles ${catkin_LIBRARIES})
 target_link_libraries(controller ${catkin_LIBRARIES})
-
-
-
 target_link_libraries(obstacles_scanner ${catkin_LIBRARIES})
