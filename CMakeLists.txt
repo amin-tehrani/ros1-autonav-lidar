@@ -215,6 +215,11 @@ include_directories(
 
 add_executable(detect_obstacles src/detect_obstacles.cpp)
 add_executable(controller src/controller.cpp)
+add_executable(obstacles_scanner src/obstacles_scanner.cpp)
 
 target_link_libraries(detect_obstacles ${catkin_LIBRARIES})
 target_link_libraries(controller ${catkin_LIBRARIES})
+
+
+
+target_link_libraries(obstacles_scanner ${catkin_LIBRARIES})
