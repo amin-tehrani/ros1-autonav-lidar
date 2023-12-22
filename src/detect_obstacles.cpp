@@ -4,7 +4,7 @@
 #include <ir2324_group_26/DetectAction.h>
 
 
-#define CLIENT_RESULT_TIMEOUT_SEC 5.0
+#define CLIENT_RESULT_TIMEOUT_SEC 1000
 
 
 int main(int argc, char **argv){
@@ -49,7 +49,7 @@ int main(int argc, char **argv){
         ROS_INFO("PoseB at (%f, %f) achieved.", pointB.x, pointB.y);
         return 0;
     } else {
-        ROS_ERROR("Detect action fialed");
+        ROS_ERROR("Detect action fialed, reason: %s", client.getState().getText().c_str());
         return 3;
     }
 }

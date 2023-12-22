@@ -8,6 +8,7 @@
 
 
 #define SERVER_NAME "controller"
+#define MOVE_BASE_TIMEOUT 1000 // seconds
 
 typedef actionlib::SimpleActionServer<ir2324_group_26::DetectAction> Server;
 
@@ -30,16 +31,21 @@ class Controller {
       moveGoal.target_pose.header.frame_id = "map";
       moveGoal.target_pose.pose.position = pointB;
 
+      tf2::Quaternion orientation;
+      orientation.setRPY(0,0,-1.0);
+      moveGoal.target_pose.pose.orientation = tf2::toMsg(orientation);
+
       moveClient.sendGoal(moveGoal);
 
-      bool timedout = !moveClient.waitForResult(ros::Duration(5));
+      bool timedout = !moveClient.waitForResult(ros::Duration(MOVE_BASE_TIMEOUT));
 
       if (timedout) throw std::runtime_error("Timeout: reaching PointB timedout!");
 
       actionlib::SimpleClientGoalState state = moveClient.getState();
 
-      if (state != actionlib::SimpleClientGoalState::SUCCEEDED)
-        throw std::runtime_error(state.toString().c_str());
+      if (state != actionlib::SimpleClientGoalState::SUCCEEDED){
+        throw std::runtime_error(state.getText().c_str());
+      }
       
     }
 
