@@ -66,7 +66,7 @@ find_package(catkin REQUIRED COMPONENTS
 add_action_files(
   FILES
 
-  Move.action
+  Detect.action
 )
 
 ## Generate added messages and services with any dependencies listed here
@@ -210,8 +210,8 @@ include_directories(
 ## Add folders to be run by python nosetests
 # catkin_add_nosetests(test)
 
-# add_executable(move_tiago src/move_tiago.cpp)
-# add_executable(controller src/controller.cpp)
+add_executable(detect_obstacles src/detect_obstacles.cpp)
+add_executable(controller src/controller.cpp)
 
-# target_link_libraries(move_tiago ${catkin_LIBRARIES})
-# target_link_libraries(controller ${catkin_LIBRARIES})
+target_link_libraries(detect_obstacles ${catkin_LIBRARIES})
+target_link_libraries(controller ${catkin_LIBRARIES})
