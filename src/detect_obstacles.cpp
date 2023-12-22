@@ -6,6 +6,9 @@
 
 #define CLIENT_RESULT_TIMEOUT_SEC 1000
 
+void fbCallback(const ir2324_group_26::DetectActionFeedbackConstPtr& fb) {
+    ROS_INFO("Feedback: %s", fb->feedback.current_state.c_str());
+}
 
 int main(int argc, char **argv){
     ros::init(argc, argv, "detect_obstacles");
@@ -27,7 +30,10 @@ int main(int argc, char **argv){
 
     actionlib::SimpleActionClient<ir2324_group_26::DetectAction> client(nh,"controller", true);
 
-    ROS_INFO("Waiting the controller...");
+    ROS_INFO("Setting up feedback subscriber...");
+    ros::Subscriber fbSub = nh.subscribe("controller/feedback", 10, fbCallback);
+
+    ROS_INFO("Feedback subscriber set. Waiting the controller server...");
     client.waitForServer();
     
     ROS_INFO("Conntected to the controller.");
@@ -36,7 +42,7 @@ int main(int argc, char **argv){
     goal.pointB = pointB;
 
     client.sendGoal(goal);
-    ROS_INFO("Goal sent. Waiting for the result %f seconds...", CLIENT_RESULT_TIMEOUT_SEC);
+    ROS_INFO("Goal sent. Waiting for the result %d seconds...", (int)CLIENT_RESULT_TIMEOUT_SEC);
 
     bool timedout = !client.waitForResult(ros::Duration(CLIENT_RESULT_TIMEOUT_SEC));
     

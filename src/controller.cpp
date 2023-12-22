@@ -36,6 +36,8 @@ class Controller {
       moveGoal.target_pose.pose.orientation = tf2::toMsg(orientation);
 
       moveClient.sendGoal(moveGoal);
+      
+      publishFeedback("The robot is moving");
 
       bool timedout = !moveClient.waitForResult(ros::Duration(MOVE_BASE_TIMEOUT));
 
@@ -53,7 +55,12 @@ class Controller {
       // Detecting obstacles...
     }
 
-    
+    void publishFeedback(const std::string &state) {
+      ir2324_group_26::DetectFeedback fb;
+      fb.current_state = state;
+      server.publishFeedback(fb);
+    }
+
   public:
     Controller(): server(nh,SERVER_NAME, boost::bind(&Controller::execute, this, _1), false) {};
     
@@ -67,13 +74,16 @@ class Controller {
     void execute(const ir2324_group_26::DetectGoalConstPtr &goal) {
       ROS_INFO("New request received, goal point: (%f, %f)", goal->pointB.x,goal->pointB.y);
 
-      ir2324_group_26::DetectFeedback feedback;
       ir2324_group_26::DetectResult result;
       
       try {
         ROS_INFO("Start Reaching PointB...");
+        publishFeedback("The robot started moving.");
+
         reachPointB(goal->pointB);
+
         ROS_INFO("PointB reached.");
+        publishFeedback("The robot is stopped.");
       } catch (const std::exception& e) {
         ROS_ERROR("Reaching PointB error: %s", e.what());
         server.setAborted(result, e.what());
@@ -82,8 +92,12 @@ class Controller {
       
       try {
         ROS_INFO("Start Detecting Obstacles...");
+        publishFeedback("The robot started the detection of the obstacles.");
+
         detectObstacles(result.obstacles);
+
         ROS_INFO("Obstacles detected, number of obstacles: %ld", result.obstacles.size());
+        publishFeedback("The detection is finished");
       } catch (const std::exception& e) {
         ROS_ERROR("Detecting obstacles error: %s", e.what());
         server.setAborted(result, e.what());
