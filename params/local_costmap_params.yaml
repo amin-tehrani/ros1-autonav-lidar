@@ -1,0 +1,32 @@
+# local_costmap_params.yaml
+
+local_costmap:
+  global_frame: odom
+  robot_base_frame: base_link
+  update_frequency: 5.0 # Hz
+  publish_frequency: 2.0 # Hz
+  width: 6.0 # meters
+  height: 6.0 # meters
+  resolution: 0.02 # meters/cell
+  static_map: false
+  rolling_window: true
+  always_send_full_costmap: false
+  transform_tolerance: 0.3 # seconds
+
+  inflation_layer:
+    inflation_radius: 0.5 # meters
+    cost_scaling_factor: 10.0
+
+obstacle_layer:
+  observation_sources: laser_scan_sensor
+  laser_scan_sensor:
+    {
+      sensor_frame: laser_frame,
+      data_type: LaserScan,
+      topic: /scan,
+      marking: true,
+      clearing: true,
+    }
+  observation_persistence: 0.0
+  obstacle_range: 5.0 # meters
+  raytrace_range: 6.0 # meters

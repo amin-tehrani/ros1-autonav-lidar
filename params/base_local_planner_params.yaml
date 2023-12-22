@@ -1,0 +1,48 @@
+# base_local_planner_params.yaml
+
+TrajectoryPlannerROS:
+  max_vel_x: 0.5 # m/s
+  min_vel_x: 0.0 # m/s
+  max_vel_theta: 1.0 # rad/s
+  min_vel_theta: -1.0 # rad/s
+  min_in_place_vel_theta: 0.2 # rad/s
+  acc_lim_x: 0.1 # m/s^2
+  acc_lim_theta: 0.1 # rad/s^2
+  sim_time: 1.0 # seconds
+  sim_granularity: 0.02 # meters
+  vx_samples: 20
+  vy_samples: 10
+  vtheta_samples: 20
+  holonomic_robot: false
+  meter_scoring: true
+  xy_goal_tolerance: 0.2 # meters
+  yaw_goal_tolerance: 0.1 # radians
+  occdist_scale: 0.1
+  stop_time_buffer: 0.2 # seconds
+  prune_plan: true
+  trans_stopped_velocity: 0.1 # m/s
+  rot_stopped_velocity: 0.1 # rad/s
+  simple_attractor: false
+  forward_point_distance: 0.325
+  restore_defaults: false
+
+controller_frequency: 20.0 # Hz
+# Note: controller_frequency should be set to a value consistent with the robot's control loop.
+
+DWAPlannerROS:
+  acc_lim_x: 0.1 # m/s^2
+  acc_lim_theta: 0.1 # rad/s^2
+  max_trans_vel: 0.5 # m/s
+  min_trans_vel: 0.0 # m/s
+  max_rot_vel: 1.0 # rad/s
+  min_rot_vel: -1.0 # rad/s
+  sim_time: 1.0 # seconds
+  sim_granularity: 0.02 # meters
+  vx_samples: 20
+  vy_samples: 10
+  vtheta_samples: 20
+  path_distance_bias: 32.0
+  goal_distance_bias: 24.0
+  occdist_scale: 0.1
+  heading_lookahead: 0.325
+  oscillation_reset_dist: 0.05
