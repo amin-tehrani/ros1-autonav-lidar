@@ -1,6 +1,6 @@
 Header header
-geometry_msgs/Point32 pointB
+geometry_msgs/Point pointB
 ---
-geometry_msgs/Point32[] obstacles
+geometry_msgs/Point[] obstacles
 ---
 string current_state
