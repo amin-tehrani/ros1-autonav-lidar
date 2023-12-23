@@ -3,7 +3,7 @@
 #include "sensor_msgs/LaserScan.h"
 #include <sensor_msgs/PointCloud.h>
 
-
+#define DEFAULT_DIST_THRESHOLD 0.05
 
 geometry_msgs::Point32
 getCentroid(const std::vector<geometry_msgs::Point32> &datapoints) {
@@ -132,7 +132,10 @@ public:
     getAllPoints(scan_msg, points);
     std::vector<int> labels(points.size(), 0);
 
-    int obstacle_num = clustering(points, labels, 0.1);
+    double dist_threshold;
+    ros::param::param<double>("dist_threshold", dist_threshold, DEFAULT_DIST_THRESHOLD);
+
+    int obstacle_num = clustering(points, labels, dist_threshold);
     std::vector<geometry_msgs::Point32> obstacleCentroids =
         getCentroids(points, labels, obstacle_num);
 

@@ -22,7 +22,9 @@
   </node>
 
 
-  <node name="obstacles_scanner" pkg="ir2324_group_26" type="obstacles_scanner" />
+  <!-- <node name="obstacles_scanner" pkg="ir2324_group_26" type="obstacles_scanner" >
+    <param name="dist_threshold" value="0.01" />
+  </node> -->
   <node name="controller" pkg="ir2324_group_26" type="controller" output="screen"/>
 
 </launch>
