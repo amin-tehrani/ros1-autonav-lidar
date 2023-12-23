@@ -60,7 +60,13 @@ int main(int argc, char **argv){
     }
 
     if (client.getState() == actionlib::SimpleClientGoalState::SUCCEEDED){
-        ROS_INFO("PoseB at (%f, %f) achieved.", pointB.x, pointB.y);
+        auto result = client.getResult();
+        std::stringstream obstacles_ss;
+        for (const auto obsPoint : result->obstacles) {
+            obstacles_ss << "(" << obsPoint.x << ", " << obsPoint.y << ")";
+            obstacles_ss << ", "; // Separator
+        }
+        ROS_INFO("Detect action is done, obstacles: %s", obstacles_ss.str().c_str());
         return 0;
     } else {
         ROS_ERROR("Detect action fialed, reason: %s", client.getState().getText().c_str());

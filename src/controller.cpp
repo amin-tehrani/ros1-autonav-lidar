@@ -109,7 +109,7 @@ class Controller {
         ROS_INFO("Start Reaching PointB...");
         publishFeedback("The robot started moving.");
 
-        // reachPointB(goal->pointB);
+        reachPointB(goal->pointB);
 
         ROS_INFO("PointB reached.");
         publishFeedback("The robot is stopped.");
