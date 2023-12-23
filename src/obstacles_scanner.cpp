@@ -116,7 +116,7 @@ public:
   getPointCloud(const std::vector<geometry_msgs::Point32> &obstacleCentroids) {
 
     sensor_msgs::PointCloud cloud;
-    cloud.header.frame_id = "map";
+    cloud.header.frame_id = "base_link";
     cloud.points = obstacleCentroids;
 
     // Colorize:

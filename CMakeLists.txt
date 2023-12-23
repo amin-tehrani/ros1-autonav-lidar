@@ -16,7 +16,6 @@ find_package(catkin REQUIRED COMPONENTS
   tf2_msgs
   nav_msgs
   sensor_msgs
-  dwa_local_planner
 )
 
 ## System dependencies are found with CMake's conventions

@@ -3,25 +3,26 @@
   <!-- Start map server to provide static map -->
   <node name="map_server" pkg="map_server" type="map_server" args="$(find tiago_iaslab_simulation)/map/map.yaml" />
 
-  <node name="controller" pkg="ir2324_group_26" type="controller" output="screen"/>
-
-  <!-- Load costmap common parameters -->
-  <rosparam file="$(find ir2324_group_26)/params/costmap_common_params.yaml" command="load" ns="global_costmap" />
-  <rosparam file="$(find ir2324_group_26)/params/costmap_common_params.yaml" command="load" ns="local_costmap" />
-
-  <!-- Load global costmap parameters -->
-  <rosparam file="$(find ir2324_group_26)/params/global_costmap_params.yaml" command="load" />
-
-  <!-- Load local costmap parameters -->
-  <rosparam file="$(find ir2324_group_26)/params/local_costmap_params.yaml" command="load" />
-
-  <!-- Load move_base parameters -->
-  <rosparam file="$(find ir2324_group_26)/params/move_base_params.yaml" command="load" />
 
   <!-- Start move_base node -->
   <node name="move_base" pkg="move_base" type="move_base" respawn="false" output="screen">
+    <!-- Load costmap common parameters -->
+   <rosparam file="$(find ir2324_group_26)/params/costmap_common_params.yaml" command="load" ns="global_costmap" />
+    <rosparam file="$(find ir2324_group_26)/params/costmap_common_params.yaml" command="load" ns="local_costmap" />
+
+    <!-- Load global costmap parameters -->
+    <rosparam file="$(find ir2324_group_26)/params/global_costmap_params.yaml" command="load" />
+
+    <!-- Load local costmap parameters -->
+    <rosparam file="$(find ir2324_group_26)/params/local_costmap_params.yaml" command="load" />
+
+    <!-- Load move_base parameters -->
     <rosparam file="$(find ir2324_group_26)/params/move_base_params.yaml" command="load" />
-    <remap from="cmd_vel" to="tiago_iaslab_simulation/cmd_vel" />
+    <!-- <remap from="cmd_vel" to="tiago_iaslab_simulation/cmd_vel" /> -->
   </node>
+
+
+  <node name="obstacles_scanner" pkg="ir2324_group_26" type="obstacles_scanner" />
+  <node name="controller" pkg="ir2324_group_26" type="controller" output="screen"/>
 
 </launch>

@@ -4,5 +4,5 @@ move_base:
   base_global_planner: "navfn/NavfnROS"
   base_local_planner: "base_local_planner/TrajectoryPlannerROS"
   controller_frequency: 2.0
-  # recovery_behaviors:
-  #   - {name: "back_up", type: "clear_costmap_recovery/ClearCostmapRecovery"}
+  recovery_behaviors:
+    - {name: "back_up", type: "clear_costmap_recovery/ClearCostmapRecovery"}

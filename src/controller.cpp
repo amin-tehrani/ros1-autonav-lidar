@@ -29,6 +29,8 @@ class Controller {
       move_base_msgs::MoveBaseGoal moveGoal;
 
       moveGoal.target_pose.header.frame_id = "map";
+      moveGoal.target_pose.header.stamp = ros::Time::now();
+      
       moveGoal.target_pose.pose.position = pointB;
 
       tf2::Quaternion orientation;
