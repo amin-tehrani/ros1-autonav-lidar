@@ -13,12 +13,12 @@ void fbCallback(const ir2324_group_26::DetectFeedbackConstPtr& fb) {
 }
 
 int main(int argc, char **argv){
-    ros::init(argc, argv, "detect_obstacles");
+    ros::init(argc, argv, "start_action");
     ros::NodeHandle nh;
 
     if (argc != 3){
         ROS_INFO("Invalid input: pointB cordinates are not declared.");
-        ROS_INFO("USAGE: detect_obstacles pointB_X pointB_Y");
+        ROS_INFO("USAGE: start_action pointB_X pointB_Y");
         return 1;
     }
 

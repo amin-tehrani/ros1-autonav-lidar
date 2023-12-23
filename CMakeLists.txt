@@ -13,6 +13,7 @@ find_package(catkin REQUIRED COMPONENTS
   std_msgs
   geometry_msgs
   message_generation
+  tf
   tf2_msgs
   nav_msgs
   sensor_msgs
@@ -214,12 +215,12 @@ include_directories(
 ## Add folders to be run by python nosetests
 # catkin_add_nosetests(test)
 
-add_executable(detect_obstacles src/detect_obstacles.cpp)
+add_executable(start_action src/start_action.cpp)
 add_executable(controller src/controller.cpp)
 add_executable(obstacles_scanner src/obstacles_scanner.cpp)
 add_executable(laser_filter src/laser_filter.cpp)
 
-target_link_libraries(detect_obstacles ${catkin_LIBRARIES})
+target_link_libraries(start_action ${catkin_LIBRARIES})
 target_link_libraries(controller ${catkin_LIBRARIES})
 target_link_libraries(obstacles_scanner ${catkin_LIBRARIES})
 target_link_libraries(laser_filter ${catkin_LIBRARIES})
