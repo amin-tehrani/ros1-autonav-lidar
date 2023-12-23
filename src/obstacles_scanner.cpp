@@ -89,7 +89,7 @@ int clustering(const std::vector<geometry_msgs::Point32> &datapoints,
 class Obstacles {
 public:
   Obstacles() {
-    _sub_ = nh_.subscribe("/scan", 1, &Obstacles::scanCallback, this);
+    _sub_ = nh_.subscribe("/filtered_scan", 1, &Obstacles::scanCallback, this);
     _pub_ = nh_.advertise<sensor_msgs::PointCloud>("/obstacles", 10);
   }
 
