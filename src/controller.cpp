@@ -1,6 +1,7 @@
 #include "ros/ros.h"
 #include <ir2324_group_26/DetectAction.h>
 #include "geometry_msgs/Point.h"
+#include <sensor_msgs/PointCloud.h>
 #include <actionlib/server/simple_action_server.h>
 #include <actionlib/client/simple_action_client.h>
 #include <move_base_msgs/MoveBaseAction.h>
@@ -9,17 +10,16 @@
 
 #define SERVER_NAME "controller"
 #define MOVE_BASE_TIMEOUT 1000 // seconds
+#define DETECTION_TIMEOUT 10   // seconds, int
 
 typedef actionlib::SimpleActionServer<ir2324_group_26::DetectAction> ActionServer;
 
-// void moveTiago()
-
-// detect()
 
 class Controller {
   private:
     ros::NodeHandle nh;
     ActionServer server;
+
 
     void reachPointB(const geometry_msgs::Point &pointB) {
       actionlib::SimpleActionClient<move_base_msgs::MoveBaseAction> moveClient("move_base", true);
@@ -51,8 +51,36 @@ class Controller {
       
     }
 
-    void detectObstacles(std::vector<geometry_msgs::Point> &obstacles) {
-      // Detecting obstacles...
+    std::vector<geometry_msgs::Point> *_obstacles_ptr;
+
+    void detectObstaclesCallback(const sensor_msgs::PointCloud::ConstPtr &obstacles_pCloud) {
+      if (!_obstacles_ptr) return;
+      if (!_obstacles_ptr->empty()) return;
+
+      for (const auto &point32 : obstacles_pCloud->points) {
+        geometry_msgs::Point p;
+        p.x = point32.x;
+        p.y = point32.y;
+        p.z = 0;
+        _obstacles_ptr->push_back(p);
+      }
+      ROS_INFO("recieved obs cloud: %ld", obstacles_pCloud->points.size());
+    }
+
+    void detectObstacles(std::vector<geometry_msgs::Point> &result_obstacles) {
+      _obstacles_ptr = &result_obstacles;
+      _obstacles_ptr->clear();
+      ros::Subscriber obstaclesSub = this->nh.subscribe("/obstacles", 1, &Controller::detectObstaclesCallback, this);
+      
+      ros::Rate loop_rate(1);
+      int cycles = 0;
+      while (_obstacles_ptr->empty() && cycles < DETECTION_TIMEOUT) {
+        // Waiting for obstacles_scanner to scan
+        ++cycles;
+        loop_rate.sleep();
+      }
+      obstaclesSub.shutdown();
+      return;
     }
 
     void publishFeedback(const std::string &state) {
@@ -81,7 +109,7 @@ class Controller {
         ROS_INFO("Start Reaching PointB...");
         publishFeedback("The robot started moving.");
 
-        reachPointB(goal->pointB);
+        // reachPointB(goal->pointB);
 
         ROS_INFO("PointB reached.");
         publishFeedback("The robot is stopped.");

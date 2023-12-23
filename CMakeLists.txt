@@ -79,6 +79,7 @@ generate_messages(
   actionlib
   ir2324_group_26
   geometry_msgs
+  sensor_msgs
 )
 
 ################################################
