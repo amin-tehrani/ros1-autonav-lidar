@@ -13,10 +13,12 @@ find_package(catkin REQUIRED COMPONENTS
   std_msgs
   geometry_msgs
   message_generation
-  tf
+  # tf
   tf2_msgs
   nav_msgs
   sensor_msgs
+  pcl_conversions
+  pcl_ros
 )
 
 ## System dependencies are found with CMake's conventions
@@ -214,6 +216,13 @@ include_directories(
 
 ## Add folders to be run by python nosetests
 # catkin_add_nosetests(test)
+find_package(PCL REQUIRED COMPONENTS common filters)
+include_directories(${PCL_INCLUDE_DIRS})
+link_directories(${PCL_LIBRARY_DIRS})
+add_definitions(${PCL_DEFINITIONS})
+
+
+
 
 add_executable(start_action src/start_action.cpp)
 add_executable(controller src/controller.cpp)
@@ -223,6 +232,5 @@ add_executable(laser_filter src/laser_filter.cpp)
 target_link_libraries(start_action ${catkin_LIBRARIES})
 target_link_libraries(controller ${catkin_LIBRARIES})
 target_link_libraries(obstacles_scanner ${catkin_LIBRARIES})
-target_link_libraries(laser_filter ${catkin_LIBRARIES})
-
+target_link_libraries(laser_filter ${catkin_LIBRARIES} ${PCL_LIBRARIES})
 
